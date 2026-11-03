@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link href="./images/favicon.ico" rel="icon" type="image/x-icon" />
   <title>Oriel XP</title>
   <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&display=swap" rel="stylesheet">
@@ -28,12 +28,13 @@
     }
 
     html, body {
-      width: 100%; height: 100vh;
+      width: 100%; height: 100vh; height: 100dvh;
       overflow: hidden;
       background: var(--xp-body);
       font-family: 'Handjet', monospace;
       cursor: default;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* CRT scanlines */
@@ -572,93 +573,103 @@
        XP PENGUIN TOOLTIPS
     ══════════════════════════════════ */
     .xp-tip {
-      position: fixed;
-      bottom: 52px;
-      right: 18px;
-      width: 280px;
+      position: fixed; bottom: 52px; right: 18px; width: 280px;
       background: var(--xp-bar);
-      border: 2px solid var(--site-purple);
-      border-radius: 3px;
+      border: 2px solid var(--site-purple); border-radius: 3px;
       box-shadow: 0 0 24px rgba(106,62,183,0.5), 0 4px 16px rgba(0,0,0,0.5);
       z-index: 500;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(12px);
+      display: flex; flex-direction: column; overflow: hidden;
+      opacity: 0; transform: translateY(12px);
       transition: opacity 0.35s ease, transform 0.35s ease;
       pointer-events: none;
     }
-    .xp-tip.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: all;
-    }
+    .xp-tip.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
     .xp-tip-titlebar {
       height: 24px;
       background: linear-gradient(to right, var(--site-purple), #1a0a3a);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 7px;
-      flex-shrink: 0;
+      padding: 0 7px; flex-shrink: 0;
     }
-    .xp-tip-title {
-      font-family: 'Handjet', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: white;
-      letter-spacing: 0.4px;
-    }
+    .xp-tip-title { font-family: 'Handjet', monospace; font-size: 13px; font-weight: 700; color: white; letter-spacing: 0.4px; }
     .xp-tip-close {
       width: 16px; height: 14px;
       background: rgba(180,30,30,0.7);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 1px;
-      font-size: 9px;
-      color: white;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 1px;
+      font-size: 9px; color: white;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      font-family: monospace;
+      cursor: pointer; font-family: monospace;
     }
     .xp-tip-close:hover { background: rgba(220,40,40,0.9); }
-    .xp-tip-body {
-      display: flex; align-items: flex-end;
-      gap: 10px;
-      padding: 10px 12px 12px;
-    }
-    .xp-tip-penguin {
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-    .xp-tip-text {
-      font-family: 'Handjet', monospace;
-      font-size: 14px;
-      color: var(--xp-white);
-      line-height: 1.5;
-    }
-    .xp-tip-text strong {
-      color: var(--site-pink);
-    }
-    /* speech bubble tail pointing down-left toward penguin */
+    .xp-tip-body { display: flex; align-items: flex-end; gap: 10px; padding: 10px 12px 12px; }
+    .xp-tip-penguin { width: 52px; height: 52px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+    .xp-tip-text { font-family: 'Handjet', monospace; font-size: 14px; color: var(--xp-white); line-height: 1.5; }
+    .xp-tip-text strong { color: var(--site-pink); }
     .xp-tip-bubble {
       background: rgba(106,62,183,0.15);
-      border: 1px solid rgba(106,62,183,0.4);
-      border-radius: 3px;
-      padding: 7px 9px;
-      position: relative;
-      flex: 1;
+      border: 1px solid rgba(106,62,183,0.4); border-radius: 3px;
+      padding: 7px 9px; position: relative; flex: 1;
     }
     .xp-tip-bubble::after {
-      content: '';
-      position: absolute;
-      bottom: -7px;
-      left: 16px;
-      width: 0; height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
+      content: ''; position: absolute; bottom: -7px; left: 16px; width: 0; height: 0;
+      border-left: 6px solid transparent; border-right: 6px solid transparent;
       border-top: 7px solid rgba(106,62,183,0.4);
+    }
+
+    /* ══════════════════════════════════
+       MOBILE
+    ══════════════════════════════════ */
+    @media (max-width: 700px) {
+      /* Login: stack vertically */
+      .main { flex-direction: column; justify-content: center; gap: 36px; padding: 0 20px; }
+      .rule {
+        left: 12%; right: 12%; top: 50%; bottom: auto;
+        width: auto; height: 1px; transform: translateY(-50%);
+        background: linear-gradient(to right, transparent, var(--site-purple) 30%, var(--site-purple) 70%, transparent);
+      }
+      .panel-brand, .panel-user { flex: 0 0 auto; width: 100%; }
+      .panel-brand { gap: 16px; }
+      .logo-row { flex-direction: column; text-align: center; gap: 10px; }
+      .flag { width: 84px; height: 84px; }
+      .brand-title { font-size: 46px; }
+      .brand-sub { font-size: 16px; }
+      .login-prompt { font-size: 18px; text-align: center; }
+
+      .user-card { padding: 14px 22px; min-height: 80px; border-color: var(--site-purple); background: rgba(106,62,183,0.2); }
+      .user-name { font-size: 26px; }
+      .user-role { font-size: 15px; }
+
+      /* Bottom bar: stacked, safe-area aware, no F11 hint on phones */
+      .bar-bottom {
+        height: auto; flex-direction: column; gap: 8px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .bottom-tagline { text-align: center; font-size: 12px; line-height: 1.4; }
+      .f11-hint { display: none; }
+      .restart-label { font-size: 15px; }
+      .restart-btn { padding: 8px 12px; }
+
+      /* Desktop: window fills screen */
+      .window { top: 0; left: 0; right: 0; bottom: 0; border: none; box-shadow: none; }
+      .window-titlebar { height: 36px; }
+      .window-title-left { font-size: 13px; overflow: hidden; white-space: nowrap; }
+      .window-title-left span:last-child { overflow: hidden; text-overflow: ellipsis; }
+      .win-ctrl { width: 28px; height: 24px; font-size: 13px; }
+      .win-ctrl[title="Minimize"], .win-ctrl[title="Maximize"] { display: none; }
+      .addr-label { display: none; }
+
+      /* Taskbar + start menu */
+      .taskbar { height: auto; min-height: 44px; padding-bottom: env(safe-area-inset-bottom); }
+      .start-btn { height: 44px; padding: 0 16px; font-size: 17px; }
+      .taskbar-win-btn { height: 32px; font-size: 14px; }
+      .start-menu { bottom: 100%; width: min(300px, 88vw); }
+      .start-menu-item { padding: 14px 16px; font-size: 18px; }
+
+      /* Penguin tips: full-width above taskbar, bigger close button */
+      .xp-tip { left: 12px; right: 12px; width: auto; bottom: calc(56px + env(safe-area-inset-bottom)); }
+      .xp-tip-titlebar { height: 30px; }
+      .xp-tip-title { font-size: 15px; }
+      .xp-tip-close { width: 26px; height: 22px; font-size: 12px; }
+      .xp-tip-text { font-size: 16px; }
     }
   </style>
 </head>
@@ -726,7 +737,7 @@
       <span class="restart-label">Restart Oriel XP</span>
     </div>
     <div class="bottom-tagline">
-      Press <kbd style="background:rgba(106,62,183,0.3);border:1px solid #6a3eb7;border-radius:2px;padding:1px 5px;font-family:Monaco,monospace;font-size:0.9em;color:#ea7af4;">F11</kbd> for the best experience.<br>
+      <span class="f11-hint">Press <kbd style="background:rgba(106,62,183,0.3);border:1px solid #6a3eb7;border-radius:2px;padding:1px 5px;font-family:Monaco,monospace;font-size:0.9em;color:#ea7af4;">F11</kbd> for the best experience.<br></span>
       After you log on, the portfolio's yours to explore. · Inspired by <a href="https://mitchivin.com/">MitchIvin XP</a>.
     </div>
   </div>
@@ -908,9 +919,7 @@
     const el = document.getElementById(currentId);
     if (el) {
       el.classList.remove('visible');
-      if (nextId) {
-        setTimeout(() => showTip(nextId), 600);
-      }
+      if (nextId) setTimeout(() => showTip(nextId), 600);
     }
   }
 
