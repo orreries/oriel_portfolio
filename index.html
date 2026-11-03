@@ -619,24 +619,20 @@
        MOBILE
     ══════════════════════════════════ */
     @media (max-width: 700px) {
-      /* Login: stack vertically */
-      .main { flex-direction: column; justify-content: center; gap: 36px; padding: 0 20px; }
-      .rule {
-        left: 12%; right: 12%; top: 50%; bottom: auto;
-        width: auto; height: 1px; transform: translateY(-50%);
-        background: linear-gradient(to right, transparent, var(--site-purple) 30%, var(--site-purple) 70%, transparent);
-      }
-      .panel-brand, .panel-user { flex: 0 0 auto; width: 100%; }
-      .panel-brand { gap: 16px; }
-      .logo-row { flex-direction: column; text-align: center; gap: 10px; }
-      .flag { width: 84px; height: 84px; }
-      .brand-title { font-size: 46px; }
-      .brand-sub { font-size: 16px; }
-      .login-prompt { font-size: 18px; text-align: center; }
+      /* Login: keep the two-column layout, but make each half fit
+         entirely on its own side of the divider */
+      .panel-brand, .panel-user { flex: 1 1 50%; min-width: 0; padding: 0 10px; }
+      .panel-brand { gap: 14px; }
+      .logo-row { flex-direction: column; text-align: center; gap: 8px; }
+      .flag { width: 64px; height: 64px; }
+      .brand-title { font-size: 34px; }
+      .brand-sub { font-size: 13px; line-height: 1.2; }
+      .login-prompt { font-size: 14px; text-align: center; line-height: 1.2; }
 
-      .user-card { padding: 14px 22px; min-height: 80px; border-color: var(--site-purple); background: rgba(106,62,183,0.2); }
-      .user-name { font-size: 26px; }
-      .user-role { font-size: 15px; }
+      .user-card { flex-direction: column; text-align: center; gap: 10px; padding: 14px 10px; min-width: 0; }
+      .avatar { width: 64px; height: 64px; }
+      .user-name { font-size: 24px; }
+      .user-role { font-size: 14px; line-height: 1.2; }
 
       /* Bottom bar: stacked, safe-area aware, no F11 hint on phones */
       .bar-bottom {
